@@ -1,0 +1,107 @@
+/* Mobile-first dashboard styles. Page-builder-free: targets the dashboard
+ * template directly and avoids fighting theme builder specificity. */
+
+:root {
+    --rmp-bg:        #fbfaf6;
+    --rmp-fg:        #1a1a1a;
+    --rmp-muted:     #6b6b6b;
+    --rmp-accent:    #a13d2d;
+    --rmp-border:    #e5e1d8;
+    --rmp-radius:    10px;
+    --rmp-shadow:    0 2px 6px rgba(0,0,0,0.04);
+    --rmp-fontstack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.rmp-dashboard {
+    font-family: var(--rmp-fontstack);
+    color: var(--rmp-fg);
+    background: var(--rmp-bg);
+    padding: 1rem;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.rmp-dashboard h1 {
+    font-size: 1.5rem;
+    margin: 0 0 0.5rem;
+}
+
+.rmp-dashboard .rmp-status {
+    background: white;
+    border: 1px solid var(--rmp-border);
+    border-radius: var(--rmp-radius);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--rmp-shadow);
+}
+
+.rmp-dashboard .rmp-status.is-active {
+    border-left: 4px solid var(--rmp-accent);
+}
+
+.rmp-dashboard .rmp-section {
+    margin-bottom: 2rem;
+}
+
+.rmp-dashboard .rmp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+@media (min-width: 600px) {
+    .rmp-dashboard .rmp-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 960px) {
+    .rmp-dashboard .rmp-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.rmp-card {
+    background: white;
+    border: 1px solid var(--rmp-border);
+    border-radius: var(--rmp-radius);
+    overflow: hidden;
+    box-shadow: var(--rmp-shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.rmp-card .rmp-card-body {
+    padding: 0.75rem 1rem;
+    flex: 1;
+}
+
+.rmp-card .rmp-card-actions {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem 1rem;
+}
+
+.rmp-card button {
+    background: var(--rmp-accent);
+    color: white;
+    border: 0;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.rmp-card button.is-saved {
+    background: var(--rmp-muted);
+}
+
+.rmp-pdf-export {
+    margin-top: 1rem;
+    padding: 0.6rem 1.1rem;
+    background: var(--rmp-fg);
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
